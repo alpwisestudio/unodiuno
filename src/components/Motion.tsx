@@ -29,7 +29,10 @@ export function Motion() {
         el.style.fontSize = "100px";
         const cs = getComputedStyle(el);
         const avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-        el.style.fontSize = `${((100 * avail) / inner.getBoundingClientRect().width) * 0.985}px`;
+        let size = ((100 * avail) / inner.getBoundingClientRect().width) * 0.985;
+        // Nell'hero il nome non deve superare il 42% dell'altezza visibile (schermi bassi e larghi).
+        if (el.classList.contains("wordmark")) size = Math.min(size, innerHeight * 0.42);
+        el.style.fontSize = `${size}px`;
       });
     fit();
     document.fonts.ready.then(fit);
