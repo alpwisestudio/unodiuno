@@ -11,6 +11,7 @@
   --text:var(--font-text), system-ui, sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+a,button{-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;width:100%;height:100%;object-fit:cover}
 a{color:inherit;text-decoration:none}
@@ -140,12 +141,13 @@ section{padding:112px 0}
 .acc-item{border-top:1px solid var(--line)}
 .acc-item:last-child{border-bottom:1px solid var(--line)}
 .acc-item h3{font:inherit}
-.acc-item button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:56px 1fr 28px;align-items:center;padding:26px 0;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.015em;font-family:var(--display);transition:padding .5s var(--ease-out),color .3s}
+.acc-item button{all:unset;-webkit-tap-highlight-color:transparent;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:56px 1fr 28px;align-items:center;padding:26px 0;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.015em;font-family:var(--display);transition:padding .5s var(--ease-out),color .3s}
 .acc-item button:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
 .acc-item .n{font-size:12px;color:var(--muted);font-family:var(--text)}
 .acc-item .pm{justify-self:end;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;font-family:var(--text);transition:transform .5s var(--ease-out),background .3s}
 .acc-item.open .pm{transform:rotate(135deg);background:var(--accent);border-color:transparent;color:var(--on-accent)}
-.acc-item button:hover{padding-left:12px;color:var(--accent)}
+/* Effetto al passaggio solo col mouse e solo sulle voci chiuse: cliccando non resta evidenziato */
+@media (hover:hover){.acc-item:not(.open) button:hover{padding-left:12px;color:var(--accent)}}
 .srv-body{padding:0 0 28px 56px;color:var(--muted);max-width:560px;font-size:15px}
 .acc-item.open .srv-body{animation:open .7s var(--ease-out)}
 @keyframes open{from{opacity:0;transform:translateY(-8px)}}
