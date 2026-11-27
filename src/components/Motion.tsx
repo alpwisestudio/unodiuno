@@ -57,12 +57,13 @@ export function Motion() {
       started = true;
       root.classList.add("loaded");
       $$(".hero [data-split], .hero .fade").forEach((el) => {
-        const d = reduce ? 0 : Math.max(0, Number(el.dataset.delay ?? 0) - 500);
+        // I testi dell'hero entrano mentre il loader si alza: un solo ingresso, non due.
+        const d = reduce ? 0 : Math.max(0, Number(el.dataset.delay ?? 0) - 900);
         timers.push(window.setTimeout(() => el.classList.add("is-in"), d));
       });
     };
     if (reduce) start();
-    else Promise.all([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(start);
+    else Promise.all([document.fonts.ready, new Promise((r) => setTimeout(r, 1100))]).then(start);
     cleanups.push(() => timers.forEach(clearTimeout));
 
     /* Reveal allo scroll. Si osserva l'elemento esterno (mai ritagliato):
